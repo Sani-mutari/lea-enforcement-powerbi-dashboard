@@ -1,0 +1,280 @@
+/// All dashboard measures
+table 'Key Measures'
+	lineageTag: f2c59e75-79ae-4bc4-a4b5-c6660d009312
+
+	measure 'Total Requests' = COUNTROWS ( EnforcementData )
+		formatString: #,0
+		displayFolder: 1 Requests
+		lineageTag: f0f824fd-906a-4983-8962-ad7d86ab2c4f
+
+	/// Treated or returned to the LEA.
+	measure 'Closed Requests' = CALCULATE ( [Total Requests], NOT ISBLANK ( EnforcementData[Date treated] ) )
+		formatString: #,0
+		displayFolder: 1 Requests
+		lineageTag: 3eab4dfe-1162-49dc-aa60-fa46a9f08d0d
+
+	/// No treatment date yet.
+	measure 'Open Requests' = CALCULATE ( [Total Requests], ISBLANK ( EnforcementData[Date treated] ) ) + 0
+		formatString: #,0
+		displayFolder: 1 Requests
+		lineageTag: 02dabef9-4aa4-4b8e-90cf-a2db37c7fd96
+
+	measure 'Closure Rate' = DIVIDE ( [Closed Requests], [Total Requests] )
+		formatString: 0.0%
+		displayFolder: 1 Requests
+		lineageTag: f13dabf4-939b-45de-8bd6-ddd9eb3a9b5d
+
+	measure 'Escalated Requests' = CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[Status] = "Escalated" ) ) + 0
+		formatString: #,0
+		displayFolder: 1 Requests
+		lineageTag: dee16929-e129-4152-a027-e78eaba1bcd5
+
+	/// Requests received but not yet treated at the end of the period.
+	measure 'Open at Month End' =
+			VAR EndDate = MIN ( MAX ( 'Calendar'[Date] ), [As Of Date] )
+			RETURN
+				IF (
+					NOT ISBLANK ( MAX ( 'Calendar'[Date] ) ),
+					CALCULATE (
+					COUNTROWS ( EnforcementData ),
+					REMOVEFILTERS ( 'Calendar' ),
+					FILTER (
+						ALL ( EnforcementData[Date received by the team], EnforcementData[Date treated] ),
+						EnforcementData[Date received by the team] <= EndDate
+							&& ( ISBLANK ( EnforcementData[Date treated] ) || EnforcementData[Date treated] > EndDate )
+					)
+				) + 0
+				)
+		formatString: #,0
+		displayFolder: 1 Requests
+		lineageTag: a074ab5a-5d38-47e4-910c-fb3b6dd62b60
+
+	/// Latest date in the data. All ages are measured to this date.
+	measure 'As Of Date' =
+			CALCULATE (
+				MAX ( MAX ( EnforcementData[Date received by the team] ), MAX ( EnforcementData[Date treated] ) ),
+				ALL ( EnforcementData ),
+				ALL ( 'Calendar' )
+			)
+		formatString: dd mmm yyyy
+		displayFolder: 1 Requests
+		lineageTag: 717bc100-fea2-48f0-bd73-3ca4ef1ea5b3
+
+	measure 'PND Requests' = CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[PND] = "Yes" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: 6ef9d49c-8da3-4416-ab0f-51d93253ab7a
+
+	measure 'Active PNDs' = CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[PND status] = "Active" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: cb8a570b-be71-472a-898d-fb3fb7f1c096
+
+	measure 'Overdue PNDs' = CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[PND status] = "Overdue for Lifting" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: 4456e768-864f-424f-875d-fe8ea5f4076b
+
+	measure 'PNDs Awaiting Placement' = CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[PND status] = "Awaiting Placement" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: 3af149f3-a64b-42cb-8896-0f6ec9773d50
+
+	measure 'Lifted PNDs' = CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[PND status] = "Lifted" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: e425c377-b1db-4f15-ae9b-805e535aa228
+
+	measure 'PNDs With Court Order' = CALCULATE ( [PND Requests], KEEPFILTERS ( EnforcementData[Court order] = "Yes" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: 07be19d9-d65a-4621-91a4-823477281c6c
+
+	measure 'PNDs Without Court Order' = CALCULATE ( [PND Requests], KEEPFILTERS ( EnforcementData[Court order] = "No" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: e5d60b33-b624-4ca4-bfe5-4a9c5ff9273d
+
+	/// Share of PND requests that came with a court order.
+	measure 'Court Order Coverage' = DIVIDE ( [PNDs With Court Order], [PND Requests] )
+		formatString: 0%
+		displayFolder: 2 PND
+		lineageTag: 824ee97f-f8dd-495e-ade7-0f32fd2b5ee5
+
+	measure 'Active PNDs Without Court Order' = CALCULATE ( [Active PNDs], KEEPFILTERS ( EnforcementData[Court order] = "No" ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: 79f8b950-79bb-4676-ab24-3503a353c224
+
+	measure 'PNDs Due in 30 Days' = CALCULATE ( [Active PNDs], KEEPFILTERS ( EnforcementData[Days to Lift] <= 30 ) ) + 0
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: e6fd3976-6c26-4d18-b5c7-a821987bf11b
+
+	measure 'Longest Overdue Days' = MAX ( EnforcementData[Days Overdue] )
+		formatString: #,0
+		displayFolder: 2 PND
+		lineageTag: f93ef871-5df4-40a7-bfea-fec52f60c197
+
+	/// Calendar days from receipt by the team to treatment. Closed requests only.
+	measure 'Avg Days to Treat' = AVERAGE ( EnforcementData[Turnaround Days] )
+		formatString: 0.0
+		displayFolder: 3 Turnaround
+		lineageTag: 12cc5a57-f307-4e31-8720-0948676bc601
+
+	measure 'Avg Days by Date Closed' = CALCULATE ( [Avg Days to Treat], USERELATIONSHIP ( EnforcementData[Date treated], 'Calendar'[Date] ) )
+		formatString: 0.0
+		displayFolder: 3 Turnaround
+		lineageTag: 846a7056-3746-40cc-b9a2-01cb05d028e5
+
+	measure 'Closed Within 5 Days %' = DIVIDE ( CALCULATE ( [Closed Requests], KEEPFILTERS ( EnforcementData[Turnaround Days] <= 5 ), KEEPFILTERS ( NOT ISBLANK ( EnforcementData[Turnaround Days] ) ) ), [Closed Requests] )
+		formatString: 0.0%
+		displayFolder: 3 Turnaround
+		lineageTag: 9c0e8c87-dbaf-4e76-a152-fd4430ae2e7f
+
+	measure 'Open Over 30 Days' = CALCULATE ( [Open Requests], KEEPFILTERS ( EnforcementData[Open Age Days] > 30 ) ) + 0
+		formatString: #,0
+		displayFolder: 3 Turnaround
+		lineageTag: 3e2af994-fe86-4693-8b8b-39ff8252e6c2
+
+	measure 'Longest Open Days' = MAX ( EnforcementData[Open Age Days] )
+		formatString: #,0
+		displayFolder: 3 Turnaround
+		lineageTag: cca4476f-1255-4f75-8989-1a4d4877c5e5
+
+	/// Should be 0. If not, the workbook dates may have been corrected: set FixSwappedDates to false.
+	measure 'Date Order Errors' = COUNTROWS ( FILTER ( EnforcementData, EnforcementData[Date on letter] > EnforcementData[Date Received] || EnforcementData[Date Received] > EnforcementData[Date received by the team] || ( NOT ISBLANK ( EnforcementData[Date treated] ) && EnforcementData[Date treated] < EnforcementData[Date received by the team] ) ) ) + 0
+		formatString: #,0
+		displayFolder: 5 Checks
+		lineageTag: 16a919b4-dd7a-45f3-86bc-c143855ced75
+
+	measure 'Txt As Of' = "Data to " & FORMAT ( [As Of Date], "d MMM yyyy" )
+		displayFolder: 4 Report text
+		lineageTag: 3bbbcd9b-27f0-48ca-9da2-507db75e29d3
+
+	measure 'Txt Headline Overview' = FORMAT ( [Open Requests], "#,0" ) & " of " & FORMAT ( [Total Requests], "#,0" ) & " requests are still open, and " & FORMAT ( [Open Over 30 Days], "#,0" ) & " have waited more than 30 days"
+		displayFolder: 4 Report text
+		lineageTag: 18416aea-8ff2-4464-95a7-729bdfb43510
+
+	measure 'Txt Headline PND' = FORMAT ( [Overdue PNDs], "#,0" ) & " PNDs are past their lift date, and " & FORMAT ( [PNDs Without Court Order], "#,0" ) & " were requested without a court order"
+		displayFolder: 4 Report text
+		lineageTag: 0d3c931a-e3c3-4a73-80b1-bc2608023cb7
+
+	measure 'Txt Headline Team' = "Requests take " & FORMAT ( [Avg Days to Treat], "0.0" ) & " days on average, and " & FORMAT ( [Closed Within 5 Days %], "0%" ) & " are closed within 5 days"
+		displayFolder: 4 Report text
+		lineageTag: 774552e9-0191-46a4-a7c3-e99fc6fea851
+
+	measure 'Txt Requests YoY' =
+			VAR Y = YEAR ( MAX ( EnforcementData[Date received by the team] ) )
+			VAR Cur = CALCULATE ( [Total Requests], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Year] = Y )
+			VAR Prior = CALCULATE ( [Total Requests], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Year] = Y - 1 )
+			RETURN
+				IF (
+					ISBLANK ( Prior ),
+					FORMAT ( Cur, "#,0" ) & " in " & Y,
+					FORMAT ( Cur, "#,0" ) & " in " & Y & ", " & FORMAT ( DIVIDE ( Cur - Prior, Prior ), "+0%;-0%;0%" ) & " YoY"
+				)
+		displayFolder: 4 Report text
+		lineageTag: 36489577-56d5-4409-bed3-fc4e968daeb7
+
+	measure 'Txt Closed Count' = FORMAT ( [Closed Requests], "#,0" ) & " closed"
+		displayFolder: 4 Report text
+		lineageTag: 077a01c7-8729-4f6b-aed4-e35e723fdba4
+
+	measure 'Txt Open Over 30' = FORMAT ( [Open Over 30 Days], "#,0" ) & " older than 30 days"
+		displayFolder: 4 Report text
+		lineageTag: 56acaeec-60ab-4140-a2cc-72e1b57e3e98
+
+	measure 'Txt PND Share' = FORMAT ( DIVIDE ( [PND Requests], [Total Requests] ), "0%" ) & " of all requests"
+		displayFolder: 4 Report text
+		lineageTag: 61bb1616-e46f-44e7-8d6c-f86f810a0d86
+
+	measure 'Txt Due 30' = FORMAT ( [PNDs Due in 30 Days], "#,0" ) & " due to lift in 30 days"
+		displayFolder: 4 Report text
+		lineageTag: 49d65134-d7e2-416b-ab51-3a8f53b16812
+
+	measure 'Txt Longest Overdue' = IF ( [Overdue PNDs] = 0, "None overdue", "Longest: " & FORMAT ( [Longest Overdue Days], "#,0" ) & " days" )
+		displayFolder: 4 Report text
+		lineageTag: 0b47f026-bac0-4fb1-b7ae-eb1a40b95d4f
+
+	measure 'Txt Awaiting Oldest' =
+			VAR D = CALCULATE ( MAX ( EnforcementData[Open Age Days] ), KEEPFILTERS ( EnforcementData[PND status] = "Awaiting Placement" ) )
+			RETURN
+				IF ( ISBLANK ( D ), "None waiting", "Oldest: " & FORMAT ( D, "#,0" ) & " days" )
+		displayFolder: 4 Report text
+		lineageTag: 69799328-6574-4ae6-9c2f-da726f3480f5
+
+	measure 'Txt Lifted Share' = FORMAT ( DIVIDE ( [Lifted PNDs], [PND Requests] ), "0%" ) & " of PND requests"
+		displayFolder: 4 Report text
+		lineageTag: d2275e47-85a8-4636-be33-8a0a25574383
+
+	measure 'Txt Total Received' = FORMAT ( [Total Requests], "#,0" ) & " received"
+		displayFolder: 4 Report text
+		lineageTag: 353e8551-4806-4dd7-a540-f063515472b8
+
+	measure 'Txt Open Share' = FORMAT ( DIVIDE ( [Open Over 30 Days], [Open Requests] ), "0%" ) & " of open requests"
+		displayFolder: 4 Report text
+		lineageTag: 58e92743-e68d-4e5c-a9c9-a9bfdc327274
+
+	measure 'Txt Legend Treated' = FORMAT ( CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[Outcome] = "Treated" ) ) + 0, "#,0" ) & " treated"
+		displayFolder: 4 Report text
+		lineageTag: 719b429d-fb51-4f5f-b1b5-a0be43c34d0b
+
+	measure 'Txt Legend Returned' = FORMAT ( CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[Outcome] = "Returned to LEA" ) ) + 0, "#,0" ) & " returned to LEA"
+		displayFolder: 4 Report text
+		lineageTag: b8a833e6-c709-4c08-99de-5bfef44917a0
+
+	measure 'Txt Legend Open' = FORMAT ( CALCULATE ( [Total Requests], KEEPFILTERS ( EnforcementData[Outcome] = "Open" ) ) + 0, "#,0" ) & " open"
+		displayFolder: 4 Report text
+		lineageTag: 6d829a05-39dd-4a34-a608-60983ad2f9fc
+
+	measure 'Txt Legend Court Yes' = FORMAT ( [PNDs With Court Order], "#,0" ) & " with order"
+		displayFolder: 4 Report text
+		lineageTag: b954aa7a-3f93-445f-abd4-8a012ee2e806
+
+	measure 'Txt Legend Court No' = FORMAT ( [PNDs Without Court Order], "#,0" ) & " without"
+		displayFolder: 4 Report text
+		lineageTag: c71b7aeb-5fd1-445f-a6b0-930644880b28
+
+	measure 'Txt Legend Fast' = FORMAT ( CALCULATE ( [Closed Requests], KEEPFILTERS ( EnforcementData[Closed Within 5 Days] = "Within 5 days" ) ) + 0, "#,0" ) & " within 5 days"
+		displayFolder: 4 Report text
+		lineageTag: a9b61271-84b0-434d-bf96-bdf74008c2c5
+
+	measure 'Txt Legend Slow' = FORMAT ( CALCULATE ( [Closed Requests], KEEPFILTERS ( EnforcementData[Closed Within 5 Days] = "After 5 days" ) ) + 0, "#,0" ) & " after 5 days"
+		displayFolder: 4 Report text
+		lineageTag: c8784b39-c92a-49db-8650-a4eb66474711
+
+	measure 'Txt Att Overdue' = FORMAT ( [Overdue PNDs], "#,0" ) & IF ( [Overdue PNDs] = 1, " PND overdue for lifting", " PNDs overdue for lifting" )
+		displayFolder: 4 Report text
+		lineageTag: 22fc6a90-03e9-4a0a-9148-b8b591044f56
+
+	measure 'Txt Att Old' = FORMAT ( [Open Over 30 Days], "#,0" ) & IF ( [Open Over 30 Days] = 1, " request open over 30 days", " requests open over 30 days" )
+		displayFolder: 4 Report text
+		lineageTag: 493c612c-5569-4a8a-8063-0b6de6e2ba07
+
+	measure 'Txt Att Awaiting' = FORMAT ( [PNDs Awaiting Placement], "#,0" ) & IF ( [PNDs Awaiting Placement] = 1, " PND awaiting placement", " PNDs awaiting placement" )
+		displayFolder: 4 Report text
+		lineageTag: f787f30a-3fcb-4904-850a-53cc8fcce4b3
+
+	measure 'Txt Att No Order' = FORMAT ( [Active PNDs Without Court Order], "#,0" ) & IF ( [Active PNDs Without Court Order] = 1, " active PND without a court order", " active PNDs without a court order" )
+		displayFolder: 4 Report text
+		lineageTag: 093db28b-6465-47b8-a77c-42916d605d77
+
+	measure 'Txt Att Escalated' = FORMAT ( [Escalated Requests], "#,0" ) & IF ( [Escalated Requests] = 1, " escalated request still open", " escalated requests still open" )
+		displayFolder: 4 Report text
+		lineageTag: 490c6575-9eee-449d-912c-de0c1b233d77
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: c6be52f8-ec93-472c-a7de-a6ce991fe829
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = { "" }
+

@@ -1,0 +1,5 @@
+# Count the report definition so GitHub labels the repo correctly
+*.json linguist-detectable=true
+*.pbip linguist-language=JSON linguist-detectable=true
+*.pbir linguist-language=JSON linguist-detectable=true
+*.png binary

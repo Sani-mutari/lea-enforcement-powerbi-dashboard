@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "LEA Enforcement Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dfa34cc5-4ff6-5fcf-891e-07397dca4d14"
+  }
+}

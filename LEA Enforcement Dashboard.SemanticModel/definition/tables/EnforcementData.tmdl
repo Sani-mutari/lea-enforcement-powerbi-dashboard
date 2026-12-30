@@ -1,0 +1,465 @@
+table EnforcementData
+	lineageTag: b3a719d0-0add-488a-9164-3df7874a5846
+
+	column 'Date on letter'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 572270bb-187c-4c23-9696-906e7390636d
+		summarizeBy: none
+		sourceColumn: Date on letter
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Received'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: aff4bc54-7606-4ae8-b5d5-9cea57031cab
+		summarizeBy: none
+		sourceColumn: Date Received
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date received by the team'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 56dc2516-cb71-44bb-a348-1f22adf6853a
+		summarizeBy: none
+		sourceColumn: Date received by the team
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// From the workbook, based on swapped dates. Use Calendar[Month].
+	column 'Month Received by the team'
+		dataType: string
+		isHidden
+		lineageTag: 95b17b0f-dabe-409a-904f-14651a455ba2
+		summarizeBy: none
+		sourceColumn: Month Received by the team
+
+		annotation SummarizationSetBy = User
+
+	column 'Reference number'
+		dataType: string
+		lineageTag: f39885db-48a2-48dc-8397-e5041b1cc6ae
+		summarizeBy: none
+		sourceColumn: Reference number
+
+		annotation SummarizationSetBy = User
+
+	column Agency
+		dataType: string
+		lineageTag: b01f523d-d43a-427d-9a94-7e39f7c7629e
+		summarizeBy: none
+		sourceColumn: Agency
+
+		annotation SummarizationSetBy = User
+
+	column 'Case Category'
+		dataType: string
+		lineageTag: e45571e9-7ca3-4d42-bc77-4dde9f1870d4
+		summarizeBy: none
+		sourceColumn: Case Category
+
+		annotation SummarizationSetBy = User
+
+	column State
+		dataType: string
+		lineageTag: 5b4a4bdd-81e0-4911-bab4-2378f9da2aca
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	column 'Name of the customer'
+		dataType: string
+		lineageTag: c4835905-b6b0-4161-b1cc-19274cedc213
+		summarizeBy: none
+		sourceColumn: Name of the customer
+
+		annotation SummarizationSetBy = User
+
+	column 'Account number of the customer'
+		dataType: string
+		lineageTag: a4c23025-e92f-4df4-b390-73f48875411a
+		summarizeBy: none
+		sourceColumn: Account number of the customer
+
+		annotation SummarizationSetBy = User
+
+	column 'Information provided'
+		dataType: string
+		lineageTag: 001e9691-6773-4b92-a63e-d1ae59b8e528
+		summarizeBy: none
+		sourceColumn: Information provided
+
+		annotation SummarizationSetBy = User
+
+	column 'Type of Account'
+		dataType: string
+		lineageTag: 75231fcd-f736-4f48-9745-39d5df1b09e6
+		summarizeBy: none
+		sourceColumn: Type of Account
+
+		annotation SummarizationSetBy = User
+
+	column PND
+		dataType: string
+		lineageTag: e16fac1e-a304-4c92-8989-aa110ea0cb37
+		summarizeBy: none
+		sourceColumn: PND
+
+		annotation SummarizationSetBy = User
+
+	column 'Court order'
+		dataType: string
+		lineageTag: 406926fd-85f0-4844-81f9-b88e3f4f6677
+		summarizeBy: none
+		sourceColumn: Court order
+
+		annotation SummarizationSetBy = User
+
+	column 'Court order number'
+		dataType: string
+		lineageTag: ae2f6f24-3de5-4b7a-87b3-fdd446c59e96
+		summarizeBy: none
+		sourceColumn: Court order number
+
+		annotation SummarizationSetBy = User
+
+	column 'Period of PND'
+		dataType: int64
+		formatString: 0
+		lineageTag: 494a18e8-6685-47a4-b02a-217a1241c5ca
+		summarizeBy: none
+		sourceColumn: Period of PND
+
+		annotation SummarizationSetBy = User
+
+	column 'Date to lift PND'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: d9cbca18-0e38-4656-b5c4-45f728cc565a
+		summarizeBy: none
+		sourceColumn: Date to lift PND
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date treated'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 9a46633a-966b-4afc-8799-3fbeac6a3133
+		summarizeBy: none
+		sourceColumn: Date treated
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// From the workbook.
+	column 'Date Treated month '
+		dataType: string
+		isHidden
+		lineageTag: 564f95d4-adee-4e68-a5a6-7ad6dcf8fa3e
+		summarizeBy: none
+		sourceColumn: "Date Treated month "
+
+		annotation SummarizationSetBy = User
+
+	/// As calculated in the workbook from day/month-swapped dates, so not reliable. Use Turnaround Days.
+	column 'Day''s under review'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9abfc3fc-1b7f-4195-8252-6f8486b50c79
+		summarizeBy: none
+		sourceColumn: Day's under review
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: ebc685d2-4305-43fb-bc82-12198c2e893e
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Handle by'
+		dataType: string
+		lineageTag: d6335292-412f-411c-9bcd-1149d170b422
+		summarizeBy: none
+		sourceColumn: Handle by
+
+		annotation SummarizationSetBy = User
+
+	column 'PND status'
+		dataType: string
+		lineageTag: c751a6f8-dbc4-4e35-8ccd-dcfcce55e611
+		summarizeBy: none
+		sourceColumn: PND status
+
+		annotation SummarizationSetBy = User
+
+	column 'Channel received'
+		dataType: string
+		lineageTag: 55c8f073-f93e-40c6-b728-106cc2d5db32
+		summarizeBy: none
+		sourceColumn: Channel received
+
+		annotation SummarizationSetBy = User
+
+	/// Duplicate of Agency.
+	column Agency2
+		dataType: string
+		isHidden
+		lineageTag: 1b4e3a00-6c43-4eab-ae8b-0b0be081b165
+		summarizeBy: none
+		sourceColumn: Agency2
+
+		annotation SummarizationSetBy = User
+
+	/// Treated, Returned to LEA, or Open (no treatment date yet).
+	column Outcome = SWITCH ( EnforcementData[Status], "Treated", "Treated", "Returned to LEA", "Returned to LEA", "Open" )
+		dataType: string
+		lineageTag: 7d631c70-195a-4995-91e9-7a0b1063f5c2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar days from receipt by the team to treatment. Blank while open.
+	column 'Turnaround Days' =
+			IF (
+				NOT ISBLANK ( EnforcementData[Date treated] ),
+				INT ( EnforcementData[Date treated] - EnforcementData[Date received by the team] )
+			)
+		dataType: int64
+		formatString: #,0
+		lineageTag: b40107d7-75a0-4e03-8b6c-087eaf5d0fcd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Closed Within 5 Days' =
+			IF (
+				NOT ISBLANK ( EnforcementData[Turnaround Days] ),
+				IF ( EnforcementData[Turnaround Days] <= 5, "Within 5 days", "After 5 days" )
+			)
+		dataType: string
+		lineageTag: 15399061-ed50-4c6a-b9fc-9cf832c1ed6e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Turnaround Band' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Turnaround Days] ), BLANK (),
+				EnforcementData[Turnaround Days] <= 1, "0-1 days",
+				EnforcementData[Turnaround Days] <= 3, "2-3 days",
+				EnforcementData[Turnaround Days] <= 5, "4-5 days",
+				EnforcementData[Turnaround Days] <= 7, "6-7 days",
+				EnforcementData[Turnaround Days] <= 14, "8-14 days",
+				"15+ days"
+			)
+		dataType: string
+		lineageTag: f2b5b769-3901-4777-874d-ae8f5a8a154e
+		summarizeBy: none
+		sortByColumn: 'Turnaround Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Turnaround Band Order' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Turnaround Days] ), BLANK (),
+				EnforcementData[Turnaround Days] <= 1, 1,
+				EnforcementData[Turnaround Days] <= 3, 2,
+				EnforcementData[Turnaround Days] <= 5, 3,
+				EnforcementData[Turnaround Days] <= 7, 4,
+				EnforcementData[Turnaround Days] <= 14, 5,
+				6
+			)
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: be5aa178-6480-43e6-851b-ddc0cf018375
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Days an open request has waited, up to the latest date in the data.
+	column 'Open Age Days' =
+			VAR AsOf = MAX ( MAX ( EnforcementData[Date received by the team] ), MAX ( EnforcementData[Date treated] ) )
+			RETURN
+				IF (
+					ISBLANK ( EnforcementData[Date treated] ),
+					INT ( AsOf - EnforcementData[Date received by the team] )
+				)
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5513e66c-4857-495e-b13e-03d3f3e553eb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Open Age Band' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Open Age Days] ), BLANK (),
+				EnforcementData[Open Age Days] <= 30, "0-30 days",
+				EnforcementData[Open Age Days] <= 90, "31-90 days",
+				EnforcementData[Open Age Days] <= 180, "91-180 days",
+				EnforcementData[Open Age Days] <= 365, "181-365 days",
+				"Over 1 year"
+			)
+		dataType: string
+		lineageTag: 2240e8f4-1e26-42b0-bd0d-4c3b6c8af2ba
+		summarizeBy: none
+		sortByColumn: 'Open Age Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Open Age Band Order' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Open Age Days] ), BLANK (),
+				EnforcementData[Open Age Days] <= 30, 1,
+				EnforcementData[Open Age Days] <= 90, 2,
+				EnforcementData[Open Age Days] <= 180, 3,
+				EnforcementData[Open Age Days] <= 365, 4,
+				5
+			)
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 2cc973b4-8d5f-498a-bc81-a23919481a0e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Days since the lift date for PNDs still in place.
+	column 'Days Overdue' =
+			VAR AsOf = MAX ( MAX ( EnforcementData[Date received by the team] ), MAX ( EnforcementData[Date treated] ) )
+			RETURN
+				IF (
+					EnforcementData[PND status] = "Overdue for Lifting",
+					INT ( AsOf - EnforcementData[Date to lift PND] )
+				)
+		dataType: int64
+		formatString: #,0
+		lineageTag: d5e3c455-d667-4ce5-a013-7a5debe3beda
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Days Overdue Band' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Days Overdue] ), BLANK (),
+				EnforcementData[Days Overdue] <= 30, "0-30 days",
+				EnforcementData[Days Overdue] <= 90, "31-90 days",
+				EnforcementData[Days Overdue] <= 180, "91-180 days",
+				EnforcementData[Days Overdue] <= 365, "181-365 days",
+				"Over 1 year"
+			)
+		dataType: string
+		lineageTag: 5fe67a8b-ff9d-47e8-a36d-7ce3cedfca27
+		summarizeBy: none
+		sortByColumn: 'Days Overdue Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Days Overdue Band Order' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Days Overdue] ), BLANK (),
+				EnforcementData[Days Overdue] <= 30, 1,
+				EnforcementData[Days Overdue] <= 90, 2,
+				EnforcementData[Days Overdue] <= 180, 3,
+				EnforcementData[Days Overdue] <= 365, 4,
+				5
+			)
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 32085918-3695-4578-b056-bbad2a8987cd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Days left before an active PND is due to be lifted.
+	column 'Days to Lift' =
+			VAR AsOf = MAX ( MAX ( EnforcementData[Date received by the team] ), MAX ( EnforcementData[Date treated] ) )
+			RETURN
+				IF (
+					EnforcementData[PND status] = "Active",
+					INT ( EnforcementData[Date to lift PND] - AsOf )
+				)
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3d1df297-8154-4616-bcbe-2186eef199a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Days to Lift Band' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Days to Lift] ), BLANK (),
+				EnforcementData[Days to Lift] <= 7, "0-7 days",
+				EnforcementData[Days to Lift] <= 30, "8-30 days",
+				EnforcementData[Days to Lift] <= 60, "31-60 days",
+				EnforcementData[Days to Lift] <= 90, "61-90 days",
+				"Over 90 days"
+			)
+		dataType: string
+		lineageTag: 3ef8d4ac-a44e-4aa5-8d57-949844e73eb0
+		summarizeBy: none
+		sortByColumn: 'Days to Lift Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Days to Lift Band Order' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( EnforcementData[Days to Lift] ), BLANK (),
+				EnforcementData[Days to Lift] <= 7, 1,
+				EnforcementData[Days to Lift] <= 30, 2,
+				EnforcementData[Days to Lift] <= 60, 3,
+				EnforcementData[Days to Lift] <= 90, 4,
+				5
+			)
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5229fbef-2bae-4276-8e48-faa80371adae
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition EnforcementData = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(SourceFile), null, true),
+					Data = Source{[Item = "EnforcementData", Kind = "Table"]}[Data],
+					Typed = Table.TransformColumnTypes(Data, {{"Date on letter", type date}, {"Date Received", type date}, {"Date received by the team", type date}, {"Month Received by the team", type text}, {"Reference number", type text}, {"Agency", type text}, {"Case Category", type text}, {"State", type text}, {"Name of the customer", type text}, {"Account number of the customer", type text}, {"Information provided", type text}, {"Type of Account", type text}, {"PND", type text}, {"Court order", type text}, {"Court order number", type text}, {"Period of PND", Int64.Type}, {"Date to lift PND", type date}, {"Date treated", type date}, {"Date Treated month ", type text}, {"Day's under review", Int64.Type}, {"Status", type text}, {"Handle by", type text}, {"PND status", type text}, {"Channel received", type text}, {"Agency2", type text}}),
+					// The workbook stores these three dates with day and month swapped whenever the day is 12 or lower
+					Swap = (d as nullable date) as nullable date => if FixSwappedDates and d <> null and Date.Day(d) <= 12 then #date(Date.Year(d), Date.Day(d), Date.Month(d)) else d,
+					FixedDates = Table.TransformColumns(Typed, {{"Date on letter", Swap, type nullable date}, {"Date Received", Swap, type nullable date}, {"Date received by the team", Swap, type nullable date}}),
+					// Remove trailing spaces, for example "EFCC "
+					Trimmed = Table.TransformColumns(FixedDates, {{"Month Received by the team", Text.Trim, type text}, {"Reference number", Text.Trim, type text}, {"Agency", Text.Trim, type text}, {"Case Category", Text.Trim, type text}, {"State", Text.Trim, type text}, {"Name of the customer", Text.Trim, type text}, {"Account number of the customer", Text.Trim, type text}, {"Information provided", Text.Trim, type text}, {"Type of Account", Text.Trim, type text}, {"PND", Text.Trim, type text}, {"Court order", Text.Trim, type text}, {"Court order number", Text.Trim, type text}, {"Date Treated month ", Text.Trim, type text}, {"Status", Text.Trim, type text}, {"Handle by", Text.Trim, type text}, {"PND status", Text.Trim, type text}, {"Channel received", Text.Trim, type text}, {"Agency2", Text.Trim, type text}}),
+					AgencyName = Table.ReplaceValue(Trimmed, "NAPTI", "NAPTIP", Replacer.ReplaceValue, {"Agency", "Agency2"})
+				in
+					AgencyName
+
+	annotation PBI_ResultType = Table
+

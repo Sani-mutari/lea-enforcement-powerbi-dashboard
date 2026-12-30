@@ -1,0 +1,7 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Source data is not published
+*.xlsx
+*.xls
+*.csv

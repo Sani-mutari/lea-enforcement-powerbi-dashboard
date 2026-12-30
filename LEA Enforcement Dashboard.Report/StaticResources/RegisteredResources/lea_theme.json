@@ -1,0 +1,38 @@
+{
+  "name": "LEA Enforcement",
+  "dataColors": [
+    "#0F766E",
+    "#D08A1D",
+    "#C0392B",
+    "#B4C0CA",
+    "#3A6EA5",
+    "#5BB5A8",
+    "#7A5C99",
+    "#0E2233"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D2B36",
+  "tableAccent": "#0F766E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#0E2233"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#0E2233"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#1D2B36"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#0E2233"
+    }
+  }
+}

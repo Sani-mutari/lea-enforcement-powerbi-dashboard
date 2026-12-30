@@ -1,0 +1,9 @@
+relationship RequestReceived
+	fromColumn: EnforcementData.'Date received by the team'
+	toColumn: Calendar.Date
+
+relationship RequestTreated
+	isActive: false
+	fromColumn: EnforcementData.'Date treated'
+	toColumn: Calendar.Date
+

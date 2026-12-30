@@ -1,0 +1,12 @@
+/// Full path of the source workbook
+expression SourceFile = "C:\Users\USER\Downloads\Fintech_LEA_Enforcement_Dataset.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 06759d39-b302-440e-85ec-6c1c75d81307
+
+	annotation PBI_ResultType = Text
+
+/// Set to false once the swapped day/month values are corrected in the workbook
+expression FixSwappedDates = true meta [IsParameterQuery=true, Type="Logical", IsParameterQueryRequired=true]
+	lineageTag: 25954929-442a-4585-b0e9-d46b6515ab42
+
+	annotation PBI_ResultType = Logical
+
