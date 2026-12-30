@@ -2,6 +2,8 @@
 
 A three-page Power BI report for a fintech compliance team. It tracks requests from law enforcement agencies (LEAs), Post No Debit (PND) blocks and court orders, and how quickly the team responds.
 
+> **Synthetic data.** Every customer, account number, case reference, court order and handler in this project is fictional and was generated for portfolio practice. Agency names are used for realism only; the figures do not represent real records of any agency or company.
+
 ![Overview](docs/images/01-overview.png)
 
 ## What the report answers
@@ -18,7 +20,7 @@ Year, Agency, State and Handler filters carry across all pages.
 
 ![Team and turnaround](docs/images/03-team-and-turnaround.png)
 
-## Key figures (data to 29 December 2026)
+## Key figures (synthetic data to 29 December 2026)
 
 - 72 of 2,000 requests are still open, and 60 of those have waited more than 30 days.
 - 81 PNDs are past their lift date, the longest by 688 days.
